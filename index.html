@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Compare two CSV snapshots by key, inspect changed values and export your results. Runs locally in your browser.">
+  <title>RowDelta · CSV snapshot comparison</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/core.js" defer></script>
+  <script src="assets/demo.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="index.html" aria-label="RowDelta home"><img src="assets/mark.svg" alt="" width="33" height="33">RowDelta</a>
+      <nav aria-label="Main navigation">
+        <a class="nav-active" href="#main" aria-current="page">Workspace</a>
+        <button id="guide-open" type="button">Guide</button>
+      </nav>
+      <div class="masthead-right"><span class="privacy"><span data-icon="shield"></span>Local processing</span><span class="nav-line"></span><a class="repo-link" href="https://github.com/saimeeee/rowdelta" aria-label="RowDelta on GitHub" title="RowDelta on GitHub"><span data-icon="github"></span></a></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="title-row">
+      <div><h1>Snapshot comparison</h1><p>Match CSV rows by key and see exactly what changed.</p></div>
+      <div class="workspace-actions"><button class="button quiet" id="load-demo" type="button"><span data-icon="layers"></span>Load example</button><button class="button" id="reset" type="button"><span data-icon="rotate"></span>Reset</button></div>
+    </div>
+    <section aria-label="CSV snapshots and matching keys">
+      <div class="sources" id="sources"></div>
+      <div class="key-bar">
+        <div class="key-label"><span class="key-icon" data-icon="key"></span><strong>Match rows by</strong></div>
+        <div id="key-chips" class="key-chips"></div>
+        <button type="button" id="key-open" class="text-button"><span data-icon="sliders"></span>Choose columns</button>
+      </div>
+      <p class="ignored-note" id="ignored-note" hidden></p>
+    </section>
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-heading">
+        <div class="heading-with-note"><h2 id="results-title">Comparison results</h2><span id="example-indicator" class="example-indicator" hidden>Example data</span></div>
+        <details class="exports" id="exports"><summary class="button primary"><span data-icon="download"></span>Export report<span data-icon="chevron-down"></span></summary>
+          <div class="export-menu"><button type="button" id="export-csv"><strong>CSV report</strong><small>Spreadsheet review</small></button><button type="button" id="export-json"><strong>JSON report</strong><small>Complete, exact values</small></button></div>
+        </details>
+      </div>
+      <div id="metrics" class="metrics" aria-label="Filter by record status"></div>
+      <div id="schema" class="schema" hidden></div>
+      <div class="report-box">
+        <div class="filters">
+          <div class="view-tabs" aria-label="Record visibility"><button type="button" id="differences">Differences</button><button type="button" id="all-records">All records</button></div>
+          <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Search records…" aria-label="Search keys, fields and values"></label>
+        </div>
+        <div id="active-filter" class="active-filter" hidden></div>
+        <div id="report"></div>
+        <div class="report-footer"><span id="report-note" role="status"></span><div class="pagination" id="pagination"></div></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="key-dialog" aria-labelledby="key-title">
+    <div class="dialog-heading"><h2 id="key-title">Comparison columns</h2><button class="icon-button close-dialog" aria-label="Close" type="button"><span data-icon="x"></span></button></div>
+    <h3>Match keys</h3><p>Choose the column or combination that identifies one row in both snapshots.</p><div class="checklist" id="key-options"></div>
+    <details class="ignore-options"><summary>Ignore fields <span>(optional)</span></summary><p>Skip fields such as export timestamps when detecting changes. Key columns always participate.</p><div class="checklist" id="ignore-options"></div></details>
+    <div class="dialog-actions"><button class="button" id="cancel-keys" type="button">Cancel</button><button class="button primary" id="apply-keys" type="button">Apply keys</button></div>
+  </dialog>
+  <dialog id="guide-dialog" aria-labelledby="guide-title">
+    <div class="dialog-heading"><h2 id="guide-title">Workspace guide</h2><button class="icon-button close-dialog" aria-label="Close" type="button"><span data-icon="x"></span></button></div>
+    <h3>Compare two snapshots</h3><p>Select or drop one UTF-8 delimited file into each snapshot card. Choose a shared ID column, or combine multiple columns for a composite key. Changing the row or column order has no effect.</p>
+    <h3>Review changes</h3><p>Open a record to inspect its values. Duplicate or blank keys appear under Conflicts with their source rows. Click a count to filter by status. Search covers keys, conflict reasons and all compared field names and values. Ignored fields are excluded.</p>
+    <h3>Keep a copy</h3><p>Both exports include the full comparison, including unchanged records. JSON preserves exact strings, blank values and absent fields. All file processing happens in this browser.</p>
+    <div class="dialog-actions"><button type="button" class="button primary close-dialog">Done</button></div>
+  </dialog>
+  <noscript>Enable JavaScript to compare snapshots in your browser.</noscript>
+</body>
+</html>

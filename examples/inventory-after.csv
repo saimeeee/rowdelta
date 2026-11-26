@@ -1,0 +1,12 @@
+sku,product,warehouse,on_hand,unit_cost,status
+00108,Glass tumbler,Queens,64,7.25,Active
+00104,Canvas tote,Brooklyn,96,8.50,Active
+00112,Oak tray,Brooklyn,32,18.00,Active
+00118,Linen napkins,Queens,82,12.50,Active
+00124,Ceramic bowl,Brooklyn,0,14.00,Backordered
+00132,Desk organizer,Brooklyn,26,21.00,Active
+00136,Tea strainer,Queens,55,4.25,Active
+00140,Amber bottle,Brooklyn,48,5.60,Active
+00144,Cotton apron,Queens,19,16.50,Active
+00148,Stoneware pitcher,Brooklyn,24,26.00,Active
+00152,Cork coaster set,Queens,72,3.90,Active

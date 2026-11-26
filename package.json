@@ -1,0 +1,12 @@
+{
+  "name": "rowdelta",
+  "version": "1.0.0",
+  "description": "Reconcile CSV snapshots by key in a private browser workspace or an offline CLI.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "example": "node cli.js examples/inventory-before.csv examples/inventory-after.csv --key sku"
+  },
+  "engines": { "node": ">=18" }
+}
